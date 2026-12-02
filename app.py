@@ -1,5 +1,27 @@
+import os
+from http.server import BaseHTTPRequestHandler, HTTPServer
+
+
+class HolaMundoHandler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        body = "Hola Mundo".encode("utf-8")
+        self.send_response(200)
+        self.send_header("Content-Type", "text/plain; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+
 def main():
-    print("Hola Mundo")
+    port = int(os.environ.get("PORT", "8000"))
+    server = HTTPServer(("0.0.0.0", port), HolaMundoHandler)
+    print(f"Servidor escuchando en el puerto {port}", flush=True)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()
 
 
 if __name__ == "__main__":
