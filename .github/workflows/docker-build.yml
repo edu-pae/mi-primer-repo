@@ -16,15 +16,11 @@ jobs:
       - name: Checkout del código
         uses: actions/checkout@v4
 
-      - name: Configurar Docker Buildx
-        uses: docker/setup-buildx-action@v3
+      - name: Login en Docker Hub
+        run: echo "${{ secrets.DOCKERHUB_PAT }}" | docker login -u robpae --password-stdin
 
       - name: Construir imagen
-        uses: docker/build-push-action@v6
-        with:
-          context: .
-          file: ./Dockerfile
-          push: false
-          tags: hola-mundo:${{ github.sha }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+        run: docker build -t robpae/iamgen-py:${{ github.run_id }} .
+
+      - name: Subir imagen
+        run: docker push robpae/iamgen-py:${{ github.run_id }}
