@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: iamgen-py-config
+  namespace: vm-alumno-06
+data:
+  APP_NAME: "iamgen-py"
+  APP_ENV: "development"
